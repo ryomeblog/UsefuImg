@@ -1,0 +1,14 @@
+node_modules/
+input/
+out/
+release/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# AIモデル/WASM は大容量。`npm run prepare:models` で取得する生成物のため追跡しない
+resources/models/
+
+# セルフテスト出力
+selftest-output/

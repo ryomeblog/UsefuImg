@@ -1,0 +1,44 @@
+appId: com.vaultbreaker.program
+productName: Vault Breaker Program
+copyright: Copyright (c) 2026 Vault Breaker
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**
+  - package.json
+  # ネイティブ実行する onnxruntime-node とその依存のみ同梱（他は out/ にバンドル済み）
+  - node_modules/onnxruntime-node/**
+  - node_modules/onnxruntime-common/**
+  # 不要プラットフォームのバイナリを除外（Windows x64 のみ残す）
+  - '!node_modules/onnxruntime-node/bin/napi-v6/darwin/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
+
+# onnxruntime-node はネイティブ(.node/.dll)のため asar から展開する
+asarUnpack:
+  - '**/node_modules/onnxruntime-node/**'
+
+# AIモデル/WASM をインストール先の resources/models に同梱（オフライン動作の要）
+extraResources:
+  - from: resources/models
+    to: models
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-Portable-${version}-${arch}.${ext}

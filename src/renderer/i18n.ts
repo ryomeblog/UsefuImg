@@ -1,0 +1,153 @@
+import { useAppStore } from './store/appStore'
+
+type Dict = Record<string, string>
+
+const ja: Dict = {
+  'app.title': 'Vault Breaker Program',
+  'empty.title': '画像をドラッグ & ドロップ',
+  'empty.hint': 'または下のボタンから画像を開く（複数可）',
+  'empty.open': '画像を開く',
+  'toolbar.open': '開く',
+  'toolbar.run': '背景除去',
+  'toolbar.running': '処理中…',
+  'toolbar.save': '保存',
+  'toolbar.saveAll': '一括保存',
+  'toolbar.flipH': '左右反転',
+  'toolbar.flipV': '上下反転',
+  'toolbar.settings': '設定',
+  'toolbar.theme': 'テーマ',
+  'toolbar.clear': 'クリア',
+  'compare.before': '元画像',
+  'compare.after': '透過後',
+  'compare.run': '背景除去を実行',
+  'compare.empty': '画像がありません',
+  'compare.processing': '処理中…',
+  'batch.title': 'キュー',
+  'batch.empty': '画像なし',
+  'status.ready': 'エンジン準備完了',
+  'status.offline': 'オフラインモデル同梱済み',
+  'status.modelsMissing': 'モデル未取得（npm run prepare:models）',
+  'status.device': '端末',
+  'status.done': '{done}/{total} 完了',
+  'status.size': 'サイズ',
+  'job.queued': '待機',
+  'job.processing': '処理中',
+  'job.done': '完了',
+  'job.error': 'エラー',
+  'job.canceled': '中止',
+  'settings.title': '設定',
+  'settings.engine': '除去エンジン',
+  'settings.engine.birefnet': '高品質 (BiRefNet)',
+  'settings.engine.imgly': '高速 (ISNet)',
+  'settings.engine.hint': '高品質=remove.bg級・低速 / 高速=粗いが速い',
+  'settings.quality': '品質',
+  'settings.quality.fast': '高速 (quint8)',
+  'settings.quality.balanced': '標準 (fp16)',
+  'settings.device': '処理端末',
+  'settings.device.auto': '自動',
+  'settings.device.cpu': 'CPU',
+  'settings.device.gpu': 'GPU (WebGPU)',
+  'settings.defringe': '白フチ除去',
+  'settings.defringe.hint': '髪などの縁の白フチ・半透明モヤを除去（強いほどくっきり）',
+  'settings.defringe.off': 'なし',
+  'settings.defringe.normal': '標準',
+  'settings.defringe.strong': '強',
+  'settings.theme': 'テーマ',
+  'settings.theme.dark': 'ダーク',
+  'settings.theme.light': 'ライト',
+  'settings.locale': '言語',
+  'settings.naming': '命名規則',
+  'settings.namingHint': '{name} は元のファイル名に置換されます',
+  'settings.outputDir': '既定の出力フォルダ',
+  'settings.choose': '選択',
+  'settings.outputDirNone': '（毎回確認）',
+  'settings.close': '閉じる',
+  'msg.saved': '保存しました: {path}',
+  'msg.savedBatch': '{ok} 件を保存しました',
+  'msg.saveFailed': '保存に失敗しました',
+  'msg.noResult': '保存できる結果がありません'
+}
+
+const en: Dict = {
+  'app.title': 'Vault Breaker Program',
+  'empty.title': 'Drag & drop images',
+  'empty.hint': 'or open images using the button below (multiple ok)',
+  'empty.open': 'Open images',
+  'toolbar.open': 'Open',
+  'toolbar.run': 'Remove BG',
+  'toolbar.running': 'Processing…',
+  'toolbar.save': 'Save',
+  'toolbar.saveAll': 'Save all',
+  'toolbar.flipH': 'Flip H',
+  'toolbar.flipV': 'Flip V',
+  'toolbar.settings': 'Settings',
+  'toolbar.theme': 'Theme',
+  'toolbar.clear': 'Clear',
+  'compare.before': 'Before',
+  'compare.after': 'After',
+  'compare.run': 'Remove background',
+  'compare.empty': 'No image',
+  'compare.processing': 'Processing…',
+  'batch.title': 'Queue',
+  'batch.empty': 'No images',
+  'status.ready': 'Engine ready',
+  'status.offline': 'Offline model bundled',
+  'status.modelsMissing': 'Models missing (npm run prepare:models)',
+  'status.device': 'Device',
+  'status.done': '{done}/{total} done',
+  'status.size': 'Size',
+  'job.queued': 'Queued',
+  'job.processing': 'Processing',
+  'job.done': 'Done',
+  'job.error': 'Error',
+  'job.canceled': 'Canceled',
+  'settings.title': 'Settings',
+  'settings.engine': 'Engine',
+  'settings.engine.birefnet': 'High quality (BiRefNet)',
+  'settings.engine.imgly': 'Fast (ISNet)',
+  'settings.engine.hint': 'High=remove.bg-class but slow / Fast=coarser but quick',
+  'settings.quality': 'Quality',
+  'settings.quality.fast': 'Fast (quint8)',
+  'settings.quality.balanced': 'Balanced (fp16)',
+  'settings.device': 'Device',
+  'settings.device.auto': 'Auto',
+  'settings.device.cpu': 'CPU',
+  'settings.device.gpu': 'GPU (WebGPU)',
+  'settings.defringe': 'Edge cleanup',
+  'settings.defringe.hint': 'Remove white fringe & faint halo around edges (stronger = crisper)',
+  'settings.defringe.off': 'Off',
+  'settings.defringe.normal': 'Normal',
+  'settings.defringe.strong': 'Strong',
+  'settings.theme': 'Theme',
+  'settings.theme.dark': 'Dark',
+  'settings.theme.light': 'Light',
+  'settings.locale': 'Language',
+  'settings.naming': 'Naming pattern',
+  'settings.namingHint': '{name} is replaced with the original file name',
+  'settings.outputDir': 'Default output folder',
+  'settings.choose': 'Choose',
+  'settings.outputDirNone': '(ask every time)',
+  'settings.close': 'Close',
+  'msg.saved': 'Saved: {path}',
+  'msg.savedBatch': 'Saved {ok} files',
+  'msg.saveFailed': 'Failed to save',
+  'msg.noResult': 'No result to save'
+}
+
+const dicts: Record<'ja' | 'en', Dict> = { ja, en }
+
+export type TFunc = (key: string, vars?: Record<string, string | number>) => string
+
+export function makeT(locale: 'ja' | 'en'): TFunc {
+  const d = dicts[locale] ?? ja
+  return (key, vars) => {
+    let s = d[key] ?? ja[key] ?? key
+    if (vars) for (const k of Object.keys(vars)) s = s.replaceAll(`{${k}}`, String(vars[k]))
+    return s
+  }
+}
+
+export function useT(): TFunc {
+  const locale = useAppStore((s) => s.settings.locale)
+  return makeT(locale)
+}
